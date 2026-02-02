@@ -1,0 +1,28 @@
+# Ejemplo para incluir la API en el docker-compose del frontend.
+# Copia este servicio en el docker-compose del frontend y ajusta el context.
+
+services:
+  api:
+    build:
+      context: C:/xampp/htdocs/inventory-api
+      dockerfile: Dockerfile
+    container_name: inventory-api
+    ports:
+      - "8000:8000"
+    volumes:
+      # Montar código para que los cambios se reflejen al guardar
+      - C:/xampp/htdocs/inventory-api:/app
+    environment:
+      - APP_ENV=local
+      - APP_DEBUG=true
+      - APP_KEY=${APP_KEY:-base64:w0X3+l6P31cEMz0MYocv0idRJOSXsNQEMSmnnxb1G14=}
+      - DB_CONNECTION=mysql
+      - DB_HOST=host.docker.internal
+      - DB_PORT=3306
+      - DB_DATABASE=inventory_api
+      - DB_USERNAME=root
+      - DB_PASSWORD=
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    # Si el frontend y la API están en el mismo compose, el front puede usar http://api:8000/api
+    # En el navegador se usa http://localhost:8000/api (puerto publicado)

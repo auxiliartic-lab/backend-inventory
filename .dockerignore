@@ -1,0 +1,47 @@
+# Dependencias (se instalan en el build; en dev se puede montar vendor si se prefiere)
+/vendor
+/node_modules
+
+# Git y IDE
+.git
+.gitignore
+.gitattributes
+.idea
+.vscode
+.fleet
+.nova
+.phpactor.json
+
+# Entorno local (se monta o se inyecta en runtime)
+.env
+.env.backup
+.env.production
+*.log
+
+# Build y cache
+/public/build
+/public/hot
+.phpunit.result.cache
+.phpunit.cache
+/.phpunit.cache
+
+# Storage (logs, cache, sessions) – se montan en volumen si hace falta
+/storage/*.key
+/storage/pail
+/storage/logs/*
+/storage/framework/cache/*
+/storage/framework/sessions/*
+/storage/framework/views/*
+
+# Tests y docs (opcional, reducir contexto)
+# /tests
+# /docs
+
+# Otros
+Homestead.json
+Homestead.yaml
+Dockerfile*
+docker-compose*
+.dockerignore
+*.md
+!README.md
